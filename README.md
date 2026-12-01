@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ToolsPlatform 🛠️
 
-## Getting Started
+> Free, AI-powered tools for image processing, audio editing, and document conversion.
+> No signup required. Files processed locally or auto-deleted within 1 hour.
 
-First, run the development server:
+**Live:** [toolsplatform.pages.dev](https://toolsplatform.pages.dev) _(coming soon)_
+
+---
+
+## ✨ Features
+
+### 🖼️ Image Tools
+- **OCR** — Extract text from images (AI)
+- **Background Removal** — Remove backgrounds instantly (AI)
+- **Compress** — Reduce image file size (client-side ✅)
+- **Convert** — PNG ↔ JPG ↔ WebP ↔ SVG
+- **Resize & Crop** — Resize and crop images
+- **Upscale** — AI image upscaling
+
+### 🎵 Audio Tools
+- **Transcribe** — Audio & video to text (AI / Whisper)
+- **Trim** — Precise audio cutting
+- **Silence Remover** — Auto-remove silent parts
+- **Convert** — MP3 ↔ WAV ↔ OGG ↔ M4A
+- **Noise Removal** — Clean up recordings
+
+### 📄 Document Tools _(Phase 2)_
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15 + TypeScript |
+| UI | Tailwind CSS v4 + shadcn/ui |
+| Hosting | **Cloudflare Pages** (free) |
+| Functions | **Cloudflare Workers** (free tier) |
+| Storage | **Cloudflare R2** (10GB free) |
+| Database | **Cloudflare D1** (5GB free) |
+| Audio Processing | FFmpeg WASM (client-side) |
+| AI / Transcription | Whisper API / AssemblyAI |
+
+**Zero-cost infrastructure** — fully on Cloudflare free tier.
+
+---
+
+## 🚀 Getting Started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # local dev
+npm run preview    # Cloudflare local preview
+npm run deploy     # deploy to Cloudflare Pages
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🗺️ Roadmap
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [x] Project setup & landing page
+- [x] Image: Compress (client-side)
+- [ ] Image: OCR, BG Removal, Convert, Resize, Upscale
+- [ ] Audio: Transcribe, Trim, Silence Remover, Convert, Noise Removal
+- [ ] Cloudflare R2 for temp file storage
+- [ ] Document tools (Phase 2)
+- [ ] AI tools — Summarizer, Grammar, Translate (Phase 3)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🔒 Privacy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Client-side tools: files **never leave your device**. Server-side: auto-deleted after **1 hour**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Built with ❤️ — contributions welcome!*

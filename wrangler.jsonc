@@ -1,0 +1,8 @@
+{
+  "name": "toolsplatform",
+  "version": "0.0.1",
+  "compatibility_date": "2024-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": ".open-next/assets",
+  "placement": { "mode": "smart" }
+}
