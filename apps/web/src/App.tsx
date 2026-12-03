@@ -1,4 +1,6 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+import { tools, registryRoutes } from "@/tools/registry";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Home from "@/pages/Home";
@@ -15,6 +17,9 @@ import AudioSilenceRemover from "@/pages/audio/SilenceRemover";
 import AudioConvert from "@/pages/audio/Convert";
 import AudioNoiseRemoval from "@/pages/audio/NoiseRemoval";
 
+// lazy() harus dibuat di luar komponen agar tidak dibuat ulang tiap render
+const registryPages = tools.map((t) => ({ route: t.route, Page: lazy(t.load) }));
+
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -25,15 +30,26 @@ export default function App() {
           <Route path="/image/compress" element={<ImageCompress />} />
           <Route path="/image/convert" element={<ImageConvert />} />
           <Route path="/image/resize" element={<ImageResize />} />
-          <Route path="/image/upscale" element={<ImageUpscale />} />
+          {!registryRoutes.has("/image/upscale") && <Route path="/image/upscale" element={<ImageUpscale />} />}
           <Route path="/image/ocr" element={<ImageOcr />} />
           <Route path="/image/background-removal" element={<ImageBackgroundRemoval />} />
           <Route path="/image/color-palette" element={<ImageColorPalette />} />
-          <Route path="/audio/transcribe" element={<AudioTranscribe />} />
+          {!registryRoutes.has("/audio/transcribe") && <Route path="/audio/transcribe" element={<AudioTranscribe />} />}
           <Route path="/audio/trim" element={<AudioTrim />} />
           <Route path="/audio/silence-remover" element={<AudioSilenceRemover />} />
           <Route path="/audio/convert" element={<AudioConvert />} />
-          <Route path="/audio/noise-removal" element={<AudioNoiseRemoval />} />
+          {!registryRoutes.has("/audio/noise-removal") && <Route path="/audio/noise-removal" element={<AudioNoiseRemoval />} />}
+          {registryPages.map(({ route, Page }) => (
+            <Route
+              key={route}
+              path={route}
+              element={
+                <Suspense fallback={<p className="p-8 text-center text-muted-foreground">Loading…</p>}>
+                  <Page />
+                </Suspense>
+              }
+            />
+          ))}
         </Routes>
       </main>
       <Footer />

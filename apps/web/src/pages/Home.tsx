@@ -1,4 +1,7 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { registryRoutes, toolsByCategory } from "@/tools/registry";
+import type { ToolCategory } from "@/tools/types";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
@@ -61,7 +64,24 @@ function ToolCard({ href, icon: Icon, label, desc, badge, ready = false }: {
   );
 }
 
+// kartu lama + kartu dari registry
+function cardsFor(category: ToolCategory, legacy: React.ComponentProps<typeof ToolCard>[]) {
+  return [
+    ...legacy.filter((t) => !registryRoutes.has(t.href)),
+    ...toolsByCategory(category).map((t) => ({
+      href: t.route, icon: t.icon, label: t.label, desc: t.desc, badge: t.badge, ready: t.ready,
+    })),
+  ];
+}
+
 export default function Home() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+  const documentCards = cardsFor("document", []);
+  const aiCards = cardsFor("ai", []);
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Hero */}
@@ -72,8 +92,8 @@ export default function Home() {
           <span className="text-primary">Zero Cost</span>
         </h1>
         <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-          Image processing, audio editing, and document conversion — all in one place.
-          Files processed locally or deleted within 1 hour.
+          Image processing, audio editing, and document tools — all in one place.
+          Files are processed locally in your browser.
         </p>
       </div>
 
@@ -84,7 +104,7 @@ export default function Home() {
           <h2 className="text-xl font-semibold">Image Tools</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {imageTools.map((tool) => (
+          {cardsFor("image", imageTools).map((tool) => (
             <ToolCard key={tool.href} {...tool} />
           ))}
         </div>
@@ -97,24 +117,43 @@ export default function Home() {
           <h2 className="text-xl font-semibold">Audio Tools</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-          {audioTools.map((tool) => (
+          {cardsFor("audio", audioTools).map((tool) => (
             <ToolCard key={tool.href} {...tool} />
           ))}
         </div>
       </section>
 
-      {/* Coming soon */}
-      <section>
+      {/* Document Tools */}
+      <section id="document" className="mb-12">
         <div className="flex items-center gap-2 mb-5">
-          <FileText className="w-5 h-5 text-muted-foreground" />
-          <h2 className="text-xl font-semibold text-muted-foreground">Document Tools</h2>
-          <Badge variant="outline" className="text-xs">Coming Soon</Badge>
+          <FileText className="w-5 h-5 text-primary" />
+          <h2 className="text-xl font-semibold">Document Tools</h2>
         </div>
-        <div className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
-          <Wand2 className="w-8 h-8 mx-auto mb-2 opacity-40" />
-          <p className="text-sm">PDF merge, split, compress, Word converter & more — coming in Phase 2</p>
-        </div>
+        {documentCards.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {documentCards.map((tool) => (
+              <ToolCard key={tool.href} {...tool} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
+            <Wand2 className="w-8 h-8 mx-auto mb-2 opacity-40" />
+            <p className="text-sm">PDF merge, split & more — coming soon</p>
+          </div>
+        )}
       </section>
+
+      {/* AI Tools */}
+      {aiCards.length > 0 && (
+        <section>
+          <h2 className="text-xl font-semibold mb-5">AI Tools</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {aiCards.map((tool) => (
+              <ToolCard key={tool.href} {...tool} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
