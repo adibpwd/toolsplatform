@@ -1,0 +1,5 @@
+# Salin ke apps/worker/.dev.vars lalu isi (file .dev.vars di-gitignore)
+WEB_URL=https://tools-local.adib-dev.com
+GOOGLE_VISION_API_KEY=
+REMOVEBG_API_KEY=
+OPENAI_API_KEY=

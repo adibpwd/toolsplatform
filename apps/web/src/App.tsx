@@ -1,0 +1,42 @@
+import { Routes, Route } from "react-router-dom";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import Home from "@/pages/Home";
+import ImageCompress from "@/pages/image/Compress";
+import ImageConvert from "@/pages/image/Convert";
+import ImageResize from "@/pages/image/Resize";
+import ImageUpscale from "@/pages/image/Upscale";
+import ImageOcr from "@/pages/image/Ocr";
+import ImageBackgroundRemoval from "@/pages/image/BackgroundRemoval";
+import ImageColorPalette from "@/pages/image/ColorPalette";
+import AudioTranscribe from "@/pages/audio/Transcribe";
+import AudioTrim from "@/pages/audio/Trim";
+import AudioSilenceRemover from "@/pages/audio/SilenceRemover";
+import AudioConvert from "@/pages/audio/Convert";
+import AudioNoiseRemoval from "@/pages/audio/NoiseRemoval";
+
+export default function App() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="min-h-[calc(100vh-4rem)] flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/image/compress" element={<ImageCompress />} />
+          <Route path="/image/convert" element={<ImageConvert />} />
+          <Route path="/image/resize" element={<ImageResize />} />
+          <Route path="/image/upscale" element={<ImageUpscale />} />
+          <Route path="/image/ocr" element={<ImageOcr />} />
+          <Route path="/image/background-removal" element={<ImageBackgroundRemoval />} />
+          <Route path="/image/color-palette" element={<ImageColorPalette />} />
+          <Route path="/audio/transcribe" element={<AudioTranscribe />} />
+          <Route path="/audio/trim" element={<AudioTrim />} />
+          <Route path="/audio/silence-remover" element={<AudioSilenceRemover />} />
+          <Route path="/audio/convert" element={<AudioConvert />} />
+          <Route path="/audio/noise-removal" element={<AudioNoiseRemoval />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}

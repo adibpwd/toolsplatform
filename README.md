@@ -32,26 +32,38 @@
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 15 + TypeScript |
+| Frontend | `apps/web` — Vite + React 19 + TypeScript |
 | UI | Tailwind CSS v4 + shadcn/ui |
+| Backend | `apps/worker` — Hono.js on Cloudflare Workers |
 | Hosting | **Cloudflare Pages** (free) |
-| Functions | **Cloudflare Workers** (free tier) |
 | Storage | **Cloudflare R2** (10GB free) |
-| Database | **Cloudflare D1** (5GB free) |
+| Rate limit | **Cloudflare KV** (free tier) |
 | Audio Processing | FFmpeg WASM (client-side) |
-| AI / Transcription | Whisper API / AssemblyAI |
+| AI / Transcription | Whisper API / Google Vision / remove.bg |
 
 **Zero-cost infrastructure** — fully on Cloudflare free tier.
+**Monorepo** — pnpm workspace (`apps/web` + `apps/worker`), pola yang sama dengan [shorturl](https://github.com/adibpwd/shorturl).
 
 ---
 
 ## 🚀 Getting Started
 
+### Local dev (Docker Compose + Cloudflare Tunnel)
+
 ```bash
-npm install
-npm run dev        # local dev
-npm run preview    # Cloudflare local preview
-npm run deploy     # deploy to Cloudflare Pages
+cp .env.example apps/worker/.dev.vars   # lalu isi API key yang dibutuhkan
+docker compose up -d --build
+```
+
+Buka **https://tools-local.adib-dev.com** (frontend) — API di **https://tools-api-local.adib-dev.com**.
+
+### Tanpa Docker
+
+```bash
+pnpm install
+pnpm dev            # jalankan web (5173) + worker (8787) sekaligus
+pnpm build           # build frontend
+pnpm deploy:worker   # deploy worker ke Cloudflare
 ```
 
 ---
@@ -60,6 +72,7 @@ npm run deploy     # deploy to Cloudflare Pages
 
 - [x] Project setup & landing page
 - [x] Image: Compress (client-side)
+- [x] Migrasi ke monorepo (Vite + Hono) + Docker dev setup
 - [ ] Image: OCR, BG Removal, Convert, Resize, Upscale
 - [ ] Audio: Transcribe, Trim, Silence Remover, Convert, Noise Removal
 - [ ] Cloudflare R2 for temp file storage

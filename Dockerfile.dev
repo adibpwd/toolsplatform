@@ -1,0 +1,16 @@
+# Image dev dipakai bersama oleh service `web` dan `worker`.
+# Debian (bukan alpine) karena workerd (wrangler) butuh glibc.
+FROM node:24-bookworm-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+RUN npm install -g pnpm@12.25.1
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY apps/web/package.json apps/web/package.json
+COPY apps/worker/package.json apps/worker/package.json
+RUN pnpm install --frozen-lockfile
+
+COPY . .

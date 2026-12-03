@@ -1,0 +1,10 @@
+tunnel: 865b3dbc-2c5a-42cd-bcc9-2b0f48ec9f79
+credentials-file: /etc/cloudflared/865b3dbc-2c5a-42cd-bcc9-2b0f48ec9f79.json
+no-autoupdate: true
+
+ingress:
+  - hostname: tools-local.adib-dev.com
+    service: http://toolsplatform-web:5173
+  - hostname: tools-api-local.adib-dev.com
+    service: http://toolsplatform-worker:8787
+  - service: http_status:404

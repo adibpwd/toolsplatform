@@ -1,0 +1,19 @@
+name = "toolsplatform"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+# TODO v1.0.1: buat bucket lalu isi binding di bawah ini
+#   pnpm exec wrangler login && pnpm exec wrangler r2 bucket create toolsplatform-uploads
+# [[r2_buckets]]
+# binding = "UPLOADS"
+# bucket_name = "toolsplatform-uploads"
+
+# TODO v1.0.1: buat KV namespace untuk rate limiting
+#   pnpm exec wrangler kv namespace create RATE_LIMIT
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "00000000000000000000000000000000"
+
+# TODO v1.0.1: cron trigger auto-delete file R2 > 1 jam
+# [[triggers]]
+# crons = ["0 * * * *"]

@@ -1,0 +1,68 @@
+# Dev lokal: akses lewat domain Cloudflare Tunnel (pola sama dengan shorturl)
+#   Frontend : https://tools-local.adib-dev.com
+#   API      : https://tools-api-local.adib-dev.com
+# Usage: docker compose up -d --build
+name: toolsplatform
+
+x-dev-image: &dev-image
+  image: toolsplatform-dev:latest
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+
+services:
+  worker:
+    <<: *dev-image
+    container_name: toolsplatform-worker
+    working_dir: /app/apps/worker
+    command: pnpm dev
+    environment:
+      WRANGLER_SEND_METRICS: "false"
+      CI: "1"
+    volumes:
+      - ./apps/worker/src:/app/apps/worker/src
+      - ./apps/worker/wrangler.toml:/app/apps/worker/wrangler.toml
+      - ./apps/worker/.dev.vars:/app/apps/worker/.dev.vars
+      - worker_wrangler_state:/app/apps/worker/.wrangler
+    networks:
+      - toolsplatform
+    restart: unless-stopped
+
+  web:
+    <<: *dev-image
+    container_name: toolsplatform-web
+    working_dir: /app/apps/web
+    command: pnpm dev
+    depends_on:
+      - worker
+    environment:
+      WORKER_URL: http://toolsplatform-worker:8787
+      VITE_HMR_HOST: tools-local.adib-dev.com
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/public:/app/apps/web/public
+      - ./apps/web/index.html:/app/apps/web/index.html
+      - ./apps/web/vite.config.ts:/app/apps/web/vite.config.ts
+    networks:
+      - toolsplatform
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: toolsplatform-cloudflared
+    command: tunnel --config /etc/cloudflared/config.yml run
+    depends_on:
+      - web
+      - worker
+    volumes:
+      - ./cloudflared:/etc/cloudflared:ro
+    networks:
+      - toolsplatform
+    restart: unless-stopped
+
+networks:
+  toolsplatform:
+    name: toolsplatform
+
+volumes:
+  worker_wrangler_state:
