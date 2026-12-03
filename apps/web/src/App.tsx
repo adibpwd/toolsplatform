@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { tools, registryRoutes } from "@/tools/registry";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -16,15 +16,20 @@ import AudioTrim from "@/pages/audio/Trim";
 import AudioSilenceRemover from "@/pages/audio/SilenceRemover";
 import AudioConvert from "@/pages/audio/Convert";
 import AudioNoiseRemoval from "@/pages/audio/NoiseRemoval";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { Toaster } from "@/components/toast";
 
 // lazy() harus dibuat di luar komponen agar tidak dibuat ulang tiap render
 const registryPages = tools.map((t) => ({ route: t.route, Page: lazy(t.load) }));
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="min-h-[calc(100vh-4rem)] flex-1">
+        {/* Error di satu tool tidak mematikan Navbar/Footer; reset otomatis saat pindah halaman */}
+        <ErrorBoundary resetKey={pathname} fullScreen={false}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/image/compress" element={<ImageCompress />} />
@@ -51,8 +56,10 @@ export default function App() {
             />
           ))}
         </Routes>
+        </ErrorBoundary>
       </main>
       <Footer />
+      <Toaster />
     </div>
   );
 }
