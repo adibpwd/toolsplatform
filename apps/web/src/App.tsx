@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import { tools, registryRoutes } from "@/tools/registry";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { RouteMeta } from "@/components/layout/RouteMeta";
 import Home from "@/pages/Home";
 import ImageCompress from "@/pages/image/Compress";
 import ImageConvert from "@/pages/image/Convert";
@@ -23,6 +24,7 @@ const registryPages = tools.map((t) => ({ route: t.route, Page: lazy(t.load) }))
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
+      <RouteMeta />
       <Navbar />
       <main className="min-h-[calc(100vh-4rem)] flex-1">
         <Routes>
